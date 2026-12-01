@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEAL AN EGG — Season 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+  <div class="topbar"><div class="brand">🥚 STEAL AN EGG <span>SEASON 1</span></div><div class="stats"><b id="coins">100</b> COINS <b id="players">1</b> PLAYERS <b id="biome">GRASSLAND</b></div><button id="adminOpen">ADMIN</button></div>
+  <div class="left-panel"><div class="panel-title">YOUR STATUS</div><div id="playerName">PLAYER</div><div>Run speed: <b id="speed">12</b></div><div>Egg: <b id="carrying">None</b></div><div class="hint">WASD / Arrow keys to move · E to pick up · G to drop</div><div class="hint">Reach the central SAFEZONE to secure your egg.</div></div>
+  <div class="right-panel"><div class="panel-title">RARITIES</div><div class="rarity normal">NORMAL</div><div class="rarity rare">RARE</div><div class="rarity legendary">LEGENDARY</div><div class="rarity secret">SECRET</div><div class="rarity eternal">ETERNAL</div><div class="rarity divine">DIVINE</div><div class="panel-title mutations-title">MUTATIONS</div><div class="mutations">GOLDEN · RAINBOW · VOID · ELECTRIC · COSMIC · DIAMOND</div></div>
+  <div class="bottom"><div id="message">Connecting to server…</div><div class="treadmills"><span>ADMIN TREADMILL</span><button data-speed="4">4X</button><button data-speed="8">8X</button><button data-speed="16">16X</button><button data-speed="32">32X</button></div></div>
+  <div id="broadcast" class="broadcast hidden"></div>
+</div>
+<div id="join" class="modal"><div class="modal-card"><div class="logo">🥚</div><h1>STEAL AN EGG</h1><p>Season 1 · The Guardian Awakens</p><input id="nameInput" maxlength="18" placeholder="Enter your player name"><button id="playBtn">ENTER THE WORLD</button><small>Multiplayer browser game · WASD to move</small></div></div>
+<div id="admin" class="modal hidden"><div class="modal-card admin-card"><button class="close" id="adminClose">✕</button><h2>👑 ADMIN CONTROL</h2><div id="adminLogin"><input id="adminPassword" type="password" placeholder="Admin password"><button id="adminLoginBtn">UNLOCK PANEL</button></div><div id="adminControls" class="hidden">
+  <label>Global broadcast</label><input id="broadcastText" maxlength="240" placeholder="Message to every player"><button id="broadcastBtn">SEND BROADCAST</button>
+  <label>Admin Abuse event</label><div class="admin-grid"><button data-event="GOLDEN EGG RAIN">GOLDEN EGG RAIN</button><button data-event="RAINBOW PARTY">RAINBOW PARTY</button><button data-event="GUARDIAN RUSH">GUARDIAN RUSH</button><button data-event="MEGA SPEED">MEGA SPEED</button><button data-event="METEOR SHOWER">METEOR SHOWER</button><button data-event="DIVINE SPAWN">DIVINE SPAWN</button></div>
+  <label>Spawn egg</label><select id="spawnRarity"><option>NORMAL</option><option>RARE</option><option>LEGENDARY</option><option>SECRET</option><option>ETERNAL</option><option>DIVINE</option></select><select id="spawnBiome"><option value="0">Grassland</option><option value="1">Snowland</option><option value="2">Desert</option><option value="3">Jungle</option><option value="4">Ocean</option><option value="5">Volcano</option><option value="6">Crystal</option><option value="7">Galaxy</option></select><select id="spawnMutation"><option>NONE</option><option>GOLDEN</option><option>RAINBOW</option><option>VOID</option><option>ELECTRIC</option><option>COSMIC</option><option>DIAMOND</option></select><button id="spawnBtn">SPAWN EGG</button>
+  <label>Season 1 update announcement</label><input id="seasonText" placeholder="Season 1 update message"><button id="seasonBtn">PUBLISH UPDATE</button>
+</div></div></div>
+<div id="intro" class="modal hidden"><div class="intro-card"><div class="intro-kicker">SEASON 1 CINEMATIC</div><h1 id="introTitle">THE GUARDIAN AWAKENS</h1><p id="introLine">A new world. A dangerous egg. One legendary rivalry.</p><div class="intro-progress"><div id="introBar"></div></div><div class="intro-bottom"><span id="introTimer">03:00</span><button id="skipIntro">SKIP INTRO</button></div></div></div>
+<div id="notice"></div>
+<script src="/socket.io/socket.io.js"></script><script type="module" src="/game.js"></script>
+</body></html>
